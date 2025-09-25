@@ -1,0 +1,306 @@
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&family=Roboto&display=swap');
+
+/* Reset default styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Roboto', sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* Body & watermark */
+body {
+  background: linear-gradient(135deg, #f9f9f9, #e0e0e0);
+  color: #2b2b2b;
+  line-height: 1.5;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Watermark */
+body::before {
+  content: "Ren's Home Collection";
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-30deg);
+  font-size: 5rem;
+  color: rgba(0, 0, 0, 0.05);
+  z-index: 0;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* Fixed top navigation */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #333;
+  z-index: 999;
+  padding: 10px 0;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+nav ul {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  flex-wrap: wrap;
+}
+
+nav ul li {
+  margin: 0 12px;
+}
+
+nav ul li a {
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: #fff;
+  transition: all 0.3s ease;
+  cursor: default; /* pointer removed */
+}
+
+nav ul li a:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Hero Header */
+.hero-header {
+  padding: 120px 20px 60px;
+  text-align: center;
+  background: linear-gradient(135deg, #000, #555);
+  color: white;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  min-height: 350px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-header .logo {
+  width: 150px;
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: fadeInUp 1s forwards;
+  animation-delay: 0.1s;
+}
+
+.hero-header h1 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 2rem;
+  margin-bottom: 15px;
+  opacity: 0;
+  animation: fadeInUp 1s forwards;
+  animation-delay: 0.3s;
+}
+
+.hero-header .tagline {
+  font-size: 1.2rem;
+  opacity: 0;
+  animation: fadeInUp 1s forwards;
+  animation-delay: 0.6s;
+}
+
+/* Fade-in Animation */
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Container */
+.container {
+  max-width: 1000px;
+  width: 90%;
+  margin: 20px auto;
+  padding-bottom: 50px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Product Section */
+.product-section {
+  padding: 40px 20px;
+  background: #f0f0f0;
+  text-align: center;
+}
+
+.product-section h2 {
+  color: #222;
+  margin-bottom: 25px;
+}
+
+.product-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+  justify-items: center;
+  align-items: stretch;
+  margin-top: 20px;
+}
+
+.product-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: default;
+}
+
+.product-card img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+}
+
+.product-card p {
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+/* Sections */
+section {
+  background: #fff;
+  padding: 35px 25px;
+  margin-bottom: 30px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1s ease, transform 1s ease;
+  position: relative;
+}
+
+section:nth-child(even) {
+  background: #f7f7f7;
+}
+
+section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+section h2 {
+  font-size: 1.4rem;
+  color: #000;
+  margin-bottom: 12px;
+  position: relative;
+  display: inline-block;
+}
+
+section h2::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 3px;
+  background: #666;
+  left: 0;
+  bottom: -5px;
+  transition: width 0.4s ease;
+}
+
+section h2:hover::after {
+  width: 100%;
+}
+
+/* Texts */
+p, ul li {
+  font-size: 0.95rem;
+  color: #2b2b2b;
+  margin-bottom: 10px;
+}
+
+ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+/* Buttons */
+button, .btn {
+  background: #333;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  font-size: 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  margin-top: 10px;
+  transition: all 0.3s ease;
+  cursor: default; /* pointer removed */
+}
+
+button:hover, .btn:hover {
+  background: #555;
+  transform: scale(1.05) translateY(-2px);
+}
+
+/* Footer */
+footer {
+  background: #222;
+  color: white;
+  padding: 20px;
+  text-align: center;
+  font-size: 0.95rem;
+  margin-top: 25px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Page Heading Box */
+.page-heading {
+  display: inline-block;
+  padding: 15px 25px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 2rem;
+  color: white;
+  background: linear-gradient(135deg, #000, #555);
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 1s forwards;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* Contact Form */
+form input, form textarea {
+  width: 80%;
+  max-width: 500px;
+  padding: 10px;
+  margin: 10px auto;
+  display: block;
+  border-radius: 10px;
+  border: 1px solid #aaa;
+  font-size: 1rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+form button {
+  padding: 14px 30px;
+  font-size: 1.05rem;
+  border-radius: 10px;
+}
